@@ -1,0 +1,82 @@
+<main class="page">
+  <section class="registration-panel">
+    <div class="heading">
+      <p>Assignment 2: Data Binding</p>
+      <h1 [textContent]="title"></h1>
+    </div>
+
+    <form class="registration-form" #registrationForm="ngForm" (ngSubmit)="register()">
+      <label>
+        Name
+        <input
+          type="text"
+          name="name"
+          placeholder="Enter your name"
+          required
+          [(ngModel)]="user.name"
+        >
+      </label>
+
+      <label>
+        Email
+        <input
+          type="email"
+          name="email"
+          placeholder="Enter your email"
+          required
+          [(ngModel)]="user.email"
+        >
+      </label>
+
+      <label>
+        Age
+        <input
+          type="number"
+          name="age"
+          placeholder="Enter your age"
+          min="1"
+          required
+          [(ngModel)]="user.age"
+        >
+      </label>
+
+      <label>
+        Course
+        <select name="course" required [(ngModel)]="user.course">
+          <option value="">Select a course</option>
+          <option *ngFor="let course of courses" [value]="course">{{ course }}</option>
+        </select>
+      </label>
+
+      <div class="actions">
+        <button type="submit" [disabled]="registrationForm.invalid">Submit</button>
+        <button type="button" class="secondary" (click)="resetForm()">Reset</button>
+      </div>
+    </form>
+
+    <p class="message" *ngIf="message">{{ message }}</p>
+  </section>
+
+  <section class="preview-panel">
+    <h2>Entered Data</h2>
+    <div class="preview-row">
+      <span>Name</span>
+      <strong>{{ user.name || 'Not entered' }}</strong>
+    </div>
+    <div class="preview-row">
+      <span>Email</span>
+      <strong>{{ user.email || 'Not entered' }}</strong>
+    </div>
+    <div class="preview-row">
+      <span>Age</span>
+      <strong>{{ user.age || 'Not entered' }}</strong>
+    </div>
+    <div class="preview-row">
+      <span>Course</span>
+      <strong>{{ user.course || 'Not selected' }}</strong>
+    </div>
+    <div class="status" [class.completed]="isSubmitted">
+      {{ isSubmitted ? 'Form submitted' : 'Waiting for submission' }}
+    </div>
+  </section>
+</main>
